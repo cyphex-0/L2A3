@@ -94,3 +94,10 @@ LEFT JOIN bookings ON users.user_id = bookings.user_id;
 SELECT booking_id, match_id, total_cost
 FROM bookings
 WHERE total_cost > (SELECT AVG(total_cost) FROM bookings);
+
+-- Query 7
+
+SELECT match_id, fixture, base_ticket_price
+FROM matches
+ORDER BY base_ticket_price DESC, match_id ASC
+LIMIT 2 OFFSET 1;
