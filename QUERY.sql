@@ -88,3 +88,9 @@ INNER JOIN matches m ON b.match_id = m.match_id;
 SELECT users.user_id, users.full_name, bookings.booking_id
 FROM users
 LEFT JOIN bookings ON users.user_id = bookings.user_id;
+
+-- Query 6
+
+SELECT booking_id, match_id, total_cost
+FROM bookings
+WHERE total_cost > (SELECT AVG(total_cost) FROM bookings);
